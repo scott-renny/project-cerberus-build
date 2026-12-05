@@ -127,7 +127,7 @@ The following are not complete in the available record:
 - The later Windows 10 file audit/migration
 - Streaming setup and broader DARKSTAR ecosystem work
 
-The SSH routes and temporary network change are planned, not configured or tested. MAIN-01 is not yet documented as fully hardened or accepted for primary-workstation cutover.
+The host firewall is enabled, but its rules and the connections they allow or block have not been fully validated. The SSH routes and temporary network change are planned, not configured or tested. MAIN-01 is not yet documented as fully hardened or accepted for primary-workstation cutover.
 
 ### Related GitHub records
 
