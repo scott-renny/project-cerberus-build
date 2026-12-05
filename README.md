@@ -48,6 +48,7 @@ Next commissioning work is to complete peripheral integration, authenticate requ
 ## Project records
 
 - [Commissioning journal](docs/build/commissioning-journal.md)
+- [Public portfolio journal entry](https://scott-renny.github.io/journal/building-darkstar-main-01.html)
 - [Hardware assembly and first POST](docs/build/build-day.md)
 - [Linux Mint deployment](docs/configuration/linux-mint.md)
 - [Desktop, display, login, and RGB configuration](docs/configuration/desktop.md)
