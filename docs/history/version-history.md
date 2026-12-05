@@ -1,46 +1,49 @@
 # Version and Lifecycle History
 
-## DARKSTAR-MAIN-01 — initial deployed baseline
+## DARKSTAR-MAIN-01 — initial deployed and commissioning baseline
 
-The former Project Cerberus workstation build is now tracked as DARKSTAR-MAIN-01. Its intended role is the daily Linux workstation and DARKSTAR engineering/control system.
+The former Project Cerberus workstation project now documents DARKSTAR-MAIN-01, the Linux engineering workstation and administration/control node for the DARKSTAR ecosystem.
 
-### Initial hardware baseline
+### Installed initial hardware
 
 - AMD Ryzen 5 9600X
 - MSI MAG B850 Tomahawk MAX WiFi
 - MSI MAG CORELIQUID A15 360
 - 32 GB DDR5 memory (2 × 16 GB)
 - 1 TB NVMe system drive
-- MSI RTX 3050 Ventus 2X 6G OC, installed initial GPU
+- MSI RTX 3050 Ventus 2X 6G OC
 - Corsair RM850e (2025), 850 W
 - MUSETEX case
 
-The MSI RTX 3060 Ventus 2X 12G OC V1 is a staged future primary GPU. It is not part of the current installed baseline.
+The MSI RTX 3060 Ventus 2X 12G OC V1 remains a staged future primary GPU.
 
-### Initial software baseline
+### Installed operating-system baseline
 
 - Linux Mint 22.3 Cinnamon
-- Full-disk LUKS encryption with LVM
+- LUKS full-disk encryption with LVM
 - MSI firmware 2.A40
-- Secure Boot enabled in the recorded post-install check
+- Secure Boot enabled; the recorded CA/module-signing enrollment supports the NVIDIA driver path
 - Kernel 6.14.0-37-generic
-- Recommended NVIDIA driver reported installed
-- ChatGPT Desktop and OBS installed; Slack remains required but unconfirmed
+- Recommended NVIDIA driver installed
+- Updates cleared and package integrity checks passed at the recorded check
 
-The system was assembled and the operating system installed on 2026-11-28–29. It is bootable to the desktop according to the installation record. Thermal, memory, multi-display, backup/recovery, SSH, and full hardening acceptance remain open.
+### Recorded commissioning work through 2026-12-05
 
-## Project direction history
+- BIOS protections, SVM, IOMMU, and Pre-boot DMA Protection configured and restart-persisted
+- Two 1920×1080 displays at 60 Hz configured
+- LightDM display ordering corrected with a persistent initialization script and reboot-tested
+- QEMU/KVM connection fixed by adding the account to `libvirt` and `kvm` groups, then restarting
+- First Timeshift RSYNC snapshot created on the encrypted root after correcting an initial `/boot` selection
+- OpenRGB red profile/autostart verified; fan lighting support remains limited
 
-The repository began as Project Cerberus and documented earlier hardware and OS proposals. Those proposals were superseded before the current deployed baseline:
+### Acceptance state
 
-- Linux Mint Cinnamon is the installed host OS; earlier Fedora KDE planning is obsolete.
-- Ryzen 5 9600X and 32 GB RAM are the installed initial configuration; earlier Ryzen 9 9900X and 64 GB plans are obsolete.
-- The installed initial GPU is the RTX 3050 6 GB; RTX 3060 12 GB is staged as a future primary GPU.
-- The system drive is the installed 1 TB NVMe; earlier 2 TB plans are obsolete.
-- MAIN-01 is being commissioned as the workstation and engineering/control node.
-- The wider display plan and OBS/Twitch configuration remain future work; the last recorded setup used one monitor.
-- DARKSTAR-NET design and SSH connectivity are not yet recorded as completed.
+The workstation reaches the Linux Mint desktop and has several core applications installed. It is not yet documented as fully hardened or accepted. Sustained-load thermal and memory testing, backup restoration and independent backup, full authentication, VM creation, peripheral integration, SSH, firewall/security review, and final acceptance remain open.
 
-## Acceptance target
+## Superseded planning
 
-The initial operational acceptance is reached when hardware stability and temperatures, Linux updates and drivers, recovery, firewall policy, peripherals, intended displays, and required applications have been checked and documented. Authorized SSH routes must be tested independently. Streaming remains a later phase after the core workstation is stable.
+Earlier versions described Fedora KDE, Ryzen 9 9900X, 64 GB RAM, 2 TB NVMe, and an RTX 5060 Ti. Those plans were superseded before the current installed configuration. Linux Mint 22.3, Ryzen 5 9600X, 32 GB RAM, 1 TB NVMe, and the RTX 3050 are the recorded initial deployment baseline.
+
+## Future work
+
+The staged RTX 3060 upgrade, broader display plan, ecosystem administration, secure access, independent recovery, and streaming remain future work. Docker is reserved for HOST-01 in the current system plan.
