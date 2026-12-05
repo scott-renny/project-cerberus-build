@@ -10,11 +10,11 @@
 
 </div>
 
-This repository documents the build and commissioning of DARKSTAR-MAIN-01, the Linux engineering workstation and administration/control system for the DARKSTAR environment. It continues the earlier Project Cerberus build record. The workstation is assembled and Linux Mint is installed; validation, application setup, access configuration, and hardening remain in progress.
+This repository documents DARKSTAR-MAIN-01, the Linux engineering workstation and administration/control system for the DARKSTAR environment. It continues the earlier Project Cerberus build record. The system is assembled, Linux Mint is installed with full-disk encryption, and the desktop is operating. Validation, authentication, peripherals, hardening, and acceptance remain in progress.
 
 ## Current baseline
 
-**Last recorded on-device validation:** 2026-11-29. Repository updates on 2026-12-05 reconcile the available build and installation notes; they do not represent a new physical inspection.
+**Last user-confirmed commissioning work:** 2026-12-05.
 
 | Area | Recorded state |
 |---|---|
@@ -23,37 +23,34 @@ This repository documents the build and commissioning of DARKSTAR-MAIN-01, the L
 | Memory | 32 GB DDR5 (2 × 16 GB) |
 | System storage | 1 TB NVMe |
 | Initial GPU | MSI RTX 3050 Ventus 2X 6G OC |
-| Later GPU plan | MSI RTX 3060 Ventus 2X 12G OC V1 staged as a future primary GPU |
+| Future GPU | MSI RTX 3060 Ventus 2X 12G OC V1 staged as a future primary GPU |
 | Operating system | Linux Mint 22.3 Cinnamon |
 | Disk security | Full-disk LUKS encryption with LVM |
-| Secure Boot | Enabled in the recorded post-install check |
+| Secure Boot | Enabled; Canonical Master CA and local NVIDIA module-signing key enrolled |
 | Firmware | MSI BIOS/UEFI 2.A40, dated 2025-06-19 |
 | Kernel | 6.14.0-37-generic |
+| Displays | Two 1920×1080 displays at 60 Hz; login-screen order fix was reboot-tested |
 
-The initial system has a working desktop baseline. The recommended NVIDIA driver was reported installed. ChatGPT Desktop and OBS were installed. Slack is required, but its installation is not confirmed. The current record does not establish thermal acceptance, multi-display validation, backup recovery, completed SSH setup, or full security hardening.
+The user-confirmed baseline includes BIOS protections, the recommended NVIDIA driver, cleared software updates, a verified QEMU/KVM connection, a first Timeshift snapshot, and desktop customization. The snapshot is not an independent backup, VM creation has not been tested, and sustained-load thermal validation remains open.
 
-## Scope
+## Installed applications recorded
 
-MAIN-01 is intended for daily workstation use, development, administration of DARKSTAR systems, dashboards and temporary labs, and later streaming. It is the operator workstation; long-running household services and specialized isolated workloads belong on their designated systems.
+ChatGPT Desktop, Slack, VS Code, Git, VLC, Discord, OBS Studio, Flameshot, LibreOffice, GitHub CLI, AWS CLI, Azure CLI, Tailscale, Virtual Machine Manager/QEMU/KVM, Claude Desktop, Claude Code, OpenRGB, Timeshift, Nmap, and Zenmap are recorded as installed or verified. See the detailed deployment record for versions and limits.
 
-The wider display plan and Twitch workflow are future work. Only a single monitor was in use during the last documented setup. Streaming configuration remains deferred until the core workstation is stable.
+GitHub, AWS, Azure, Tailscale, and Claude authentication/MCP permissions remain pending. Docker is deferred for HOST-01. DBeaver's package search returned no matching packages and a successful installation is not confirmed. Final status for Nextcloud/FileZilla and Remmina is unresolved.
 
-## Commissioning sequence
+## Scope and next work
 
-1. Complete peripheral and application setup, including Cinnamon preferences.
-2. Recheck updates, firewall policy, recovery materials, and system behavior.
-3. Verify cooler/pump/fan wiring and record temperatures under defined conditions.
-4. Validate the intended display arrangement and NVIDIA behavior.
-5. Configure and test key-based SSH separately for LT-01 → MAIN-01, MAIN-01 → Atlas v1, and LT-01 → Atlas v1.
-6. Use the temporary network arrangement—MAIN-01 on Wi-Fi and its Ethernet cable moved to LT-01—until DARKSTAR-NET is ready; document it as temporary.
-7. Complete backup/recovery and security acceptance.
-8. Configure streaming and promote the workstation to its broader operational role after the core checks pass.
+MAIN-01 is intended for daily computing, development, administration of DARKSTAR systems, dashboards, temporary labs, and later streaming. Its current role is an operator workstation; long-running household services and specialized isolated workloads belong on their designated systems.
 
-## Build and deployment record
+Next commissioning work is to complete peripheral integration, authenticate required applications, test thermal and memory stability, verify backup restoration and an independent backup, finish firewall/security review, configure and test the three planned SSH paths, and record acceptance evidence. Streaming and Windows 10 file audit/migration are later work.
 
+## Project records
+
+- [Commissioning journal](docs/build/commissioning-journal.md)
 - [Hardware assembly and first POST](docs/build/build-day.md)
-- [MAIN-01 commissioning journal](docs/build/commissioning-journal.md)
 - [Linux Mint deployment](docs/configuration/linux-mint.md)
+- [Desktop, display, login, and RGB configuration](docs/configuration/desktop.md)
 - [BIOS configuration notes](docs/configuration/bios.md)
 - [System hardening plan](docs/configuration/hardening.md)
 - [Milestones](docs/planning/milestones.md)
