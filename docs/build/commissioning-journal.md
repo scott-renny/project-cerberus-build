@@ -134,3 +134,4 @@ The SSH routes and temporary network change are planned, not configured or teste
 - [Hardware assembly and first POST](build-day.md)
 - [Linux Mint deployment](../configuration/linux-mint.md)
 - [Desktop, display, login, and RGB configuration](../configuration/desktop.md)
+- [Portfolio journal entry](https://scott-renny.github.io/journal/building-darkstar-main-01.html)
