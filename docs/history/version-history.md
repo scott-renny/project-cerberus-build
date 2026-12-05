@@ -1,63 +1,46 @@
 # Version and Lifecycle History
 
-## Existing workstation — current operational baseline
+## DARKSTAR-MAIN-01 — initial deployed baseline
 
-The current system remains in service until Cerberus is fully accepted:
+The former Project Cerberus workstation build is now tracked as DARKSTAR-MAIN-01. Its intended role is the daily Linux workstation and DARKSTAR engineering/control system.
 
-- Windows 10
-- Dual-monitor operation
-- Existing hardware
-- Current primary workstation role
+### Initial hardware baseline
 
-It is not Cerberus and must not be described as containing planned Cerberus hardware or Fedora configuration.
+- AMD Ryzen 5 9600X
+- MSI MAG B850 Tomahawk MAX WiFi
+- MSI MAG CORELIQUID A15 360
+- 32 GB DDR5 memory (2 × 16 GB)
+- 1 TB NVMe system drive
+- MSI RTX 3050 Ventus 2X 6G OC, installed initial GPU
+- Corsair RM850e (2025), 850 W
+- MUSETEX case
 
-## Ares V1 — future repurposing
+The MSI RTX 3060 Ventus 2X 12G OC V1 is a staged future primary GPU. It is not part of the current installed baseline.
 
-After Cerberus takes over, the current Windows 10 workstation will be retired from primary duty and its hardware will be repurposed as Ares V1. Ares will document its own operating system, upgrades, specialized role, and validation. Windows 10 is not assumed to remain installed.
+### Initial software baseline
 
-## Cerberus 0.x — platform design and acquisition
+- Linux Mint 22.3 Cinnamon
+- Full-disk LUKS encryption with LVM
+- MSI firmware 2.A40
+- Secure Boot enabled in the recorded post-install check
+- Kernel 6.14.0-37-generic
+- Recommended NVIDIA driver reported installed
+- ChatGPT Desktop and OBS installed; Slack remains required but unconfirmed
 
-Current Cerberus work includes:
+The system was assembled and the operating system installed on 2026-11-28–29. It is bootable to the desktop according to the installation record. Thermal, memory, multi-display, backup/recovery, SSH, and full hardening acceptance remain open.
 
-- custom hardware architecture and purchasing;
-- Fedora KDE platform design;
-- consolidation of Hydra's desktop/workflow scope;
-- Fedora-native automation and control-node planning;
-- six-display dual-GPU engineering;
-- hardening, recovery, COC, Kubernetes, cloud, and development planning.
+## Project direction history
 
-### Acquired foundation
+The repository began as Project Cerberus and documented earlier hardware and OS proposals. Those proposals were superseded before the current deployed baseline:
 
-- MUSETEX K2 — owned and arrived
-- MSI MAG B850 Tomahawk MAX WiFi — owned and arrived
+- Linux Mint Cinnamon is the installed host OS; earlier Fedora KDE planning is obsolete.
+- Ryzen 5 9600X and 32 GB RAM are the installed initial configuration; earlier Ryzen 9 9900X and 64 GB plans are obsolete.
+- The installed initial GPU is the RTX 3050 6 GB; RTX 3060 12 GB is staged as a future primary GPU.
+- The system drive is the installed 1 TB NVMe; earlier 2 TB plans are obsolete.
+- MAIN-01 is being commissioned as the workstation and engineering/control node.
+- The wider display plan and OBS/Twitch configuration remain future work; the last recorded setup used one monitor.
+- DARKSTAR-NET design and SSH connectivity are not yet recorded as completed.
 
-### Locked but not fully acquired
+## Acceptance target
 
-- AMD Ryzen 9 9900X
-- MSI MAG CORELIQUID A15 360, pending clearance validation
-- 64 GB (2x32 GB) DDR5-6000 EXPO; exact kit open
-- 2 TB NVMe primary storage; exact model open
-- RTX 5060 Ti 16 GB; exact model open
-- Compact NVIDIA secondary GPU; T400 preferred, P620 fallback
-- Corsair RM850e (2025)
-- CyberPower CP1500PFCLCD
-
-## Cerberus 1.0 — acceptance target
-
-Cerberus reaches its first operational release only when:
-
-- hardware assembly and firmware configuration are complete;
-- Fedora KDE is installed, updated, and recoverable;
-- encryption, SELinux, firewall, and security controls are validated;
-- two NVIDIA GPUs reliably drive all six displays;
-- the Desktop & Workflow Environment is documented;
-- development, container, Ansible/IaC, Kubernetes, cloud, and COC tooling are validated;
-- backups and recovery procedures pass testing;
-- OBS and the streaming workflow are configured last;
-- Cerberus is promoted to primary-workstation duty.
-
-## Project consolidation history
-
-- **Project Hydra:** discontinued before implementation; scope absorbed into Cerberus.
-- **Project Hermes:** remains separate for the Windows 11 laptop.
-- **Project Ares:** separate project; Ares V1 will reuse the retired workstation hardware.
+The initial operational acceptance is reached when hardware stability and temperatures, Linux updates and drivers, recovery, firewall policy, peripherals, intended displays, and required applications have been checked and documented. Authorized SSH routes must be tested independently. Streaming remains a later phase after the core workstation is stable.
