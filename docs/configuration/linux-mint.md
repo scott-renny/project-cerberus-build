@@ -1,61 +1,66 @@
-# Linux Mint Cinnamon Deployment
+# Linux Mint Cinnamon Deployment Record
 
-Linux Mint Cinnamon is the locked Cerberus host operating system.
+**System:** DARKSTAR-MAIN-01  
+**Deployment date:** 2026-11-29  
+**Status:** Installed and bootable; system commissioning is still underway.
 
-## Phase 1: Media and storage
+## Installation media
 
-- [ ] Download the current supported Linux Mint Cinnamon image from the official source.
-- [ ] Verify the published SHA256 checksum and signing information.
-- [ ] Create and test installation media.
-- [ ] Confirm the primary SSD and non-conflicting M.2 slot.
-- [ ] Document the encryption and filesystem layout before installation.
+- Target: Linux Mint 22.3 Cinnamon
+- ISO checksum: verified against the recorded SHA-256 value before media creation
+- Rufus: version 4.16; signature verification was recorded
+- USB: Lexar 64 GB
 
-## Phase 2: Installation
+The exact full checksum and USB identifier are intentionally not reproduced here.
 
-- [ ] Boot in UEFI mode.
-- [ ] Install with full-disk encryption.
-- [ ] Create the primary user without publishing identifying information.
-- [ ] Apply initial updates with Update Manager or supported `apt` commands.
-- [ ] Confirm AppArmor and UFW status.
-- [ ] Create and store recovery information securely offline.
+## Installed system
 
-## Phase 3: Firmware and NVIDIA
+- Hostname: `darkstar-main-01`
+- Operating system: Linux Mint 22.3 Cinnamon
+- Kernel recorded after installation: `6.14.0-37-generic`
+- Architecture: x86-64
+- Motherboard: MSI MAG B850 Tomahawk MAX WiFi (MS-7E62)
+- BIOS/UEFI: MSI version `2.A40`, dated 2025-06-19
+- Secure Boot: enabled
+- NVIDIA: owner reported the recommended driver installed
 
-- [ ] Use fwupd/LVFS where supported and document unsupported devices.
-- [ ] Install the recommended NVIDIA driver through Linux Mint Driver Manager.
-- [ ] Document Secure Boot module signing or MOK enrollment if required.
-- [ ] Confirm both GPUs, CUDA, NVENC, and all displays.
-- [ ] Test recovery to a text console.
+## Disk layout
 
-## Phase 4: Desktop foundation
+Installation used full-disk encryption (LUKS) with LVM on the 1 TB NVMe device:
 
-- [ ] Configure Cinnamon displays, scaling, orientation, workspaces, and shortcuts.
-- [ ] Add Flatpak applications selectively.
-- [ ] Configure LocalSend if approved.
-- [ ] Configure backups before producing irreplaceable work.
+| Partition or volume | Recorded size | Format / role |
+|---|---:|---|
+| EFI system partition | 512 MB | FAT32, mounted at `/boot/efi` |
+| `/boot` | 1.7 GB | ext4 |
+| LUKS container | 929.3 GB | Holds the LVM volume group |
+| LVM root | 927.4 GB | ext4, mounted at `/` |
+| LVM swap | 1.9 GB | Swap |
 
-## Phase 5: Engineering stack
+The encrypted root configuration is recorded as installed. No recovery-key value or other secret belongs in this public repository.
 
-- [ ] Git and GitHub CLI
-- [ ] Bash, terminal, and tmux
-- [ ] VS Code or VSCodium
-- [ ] Python and uv
-- [ ] Docker Engine and Docker Compose
-- [ ] Wireshark, Nmap, and approved security tools
-- [ ] Ansible
-- [ ] kubectl, Helm, and k9s
-- [ ] AWS CLI and IaC tooling when required
-- [ ] Selected technical-notes workflow
-- [ ] Bitwarden or KeePassXC and security-key integration
+## Applications recorded
 
-## Phase 6: Optional compatibility
+- ChatGPT Desktop package installed and pinned to the panel
+- OBS installed
+- Slack is required, but installation is not confirmed in the available record
 
-Install KVM/QEMU and virt-manager only when a concrete temporary VM requirement exists. Use containers for isolated development environments where appropriate.
+Application setup and Cinnamon customization remain in progress.
 
-## Phase 7: COC and Athena
+## Issues and observations
 
-Configure authorized access to the broader environment, infrastructure repositories, dashboards, and Athena development interfaces.
+During first startup, the monitor showed the ViewSonic splash and then “no input.” Moving HDMI to the discrete RTX 3050 output restored visible BIOS and installer output. Memory was initially in slots 1 and 3 while the DRAM debug light remained on; it was reseated in the motherboard-recommended slots and BIOS access was later confirmed. The AIO/fan-hub wiring was adjusted during troubleshooting. CPU temperature was seen rising in BIOS, but readings and thermal test results were not captured.
 
-## Phase 8: Streaming — last
+See [hardware assembly and first POST](../build/build-day.md) for the detailed troubleshooting record.
 
-After all other phases are stable, configure the Linux-compatible capture card, OBS, NVENC, audio, camera, controls, scenes, Twitch workflow, and Stream Deck alternative.
+## Remaining deployment and acceptance work
+
+- Confirm updates and installed application versions.
+- Recheck Secure Boot, NVIDIA driver operation, firewall policy, and recovery procedure.
+- Confirm AIO/pump/fan operation and capture thermal readings under defined conditions.
+- Complete peripheral integration, Cinnamon preferences, and multi-display validation.
+- Complete backups and a representative recovery test.
+- Configure and independently verify the planned key-based SSH paths: LT-01 to MAIN-01, MAIN-01 to Atlas v1, and LT-01 directly to Atlas v1.
+- Record temporary Wi-Fi/Ethernet commissioning behavior without treating it as the final DARKSTAR-NET design.
+- Defer streaming setup until the system is otherwise stable.
+
+Do not mark the workstation hardened or fully accepted until the relevant checks have been performed and recorded.
