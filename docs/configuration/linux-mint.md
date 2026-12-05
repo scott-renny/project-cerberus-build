@@ -1,66 +1,71 @@
 # Linux Mint Cinnamon Deployment Record
 
 **System:** DARKSTAR-MAIN-01  
-**Deployment date:** 2026-11-29  
-**Status:** Installed and bootable; system commissioning is still underway.
+**Install period:** 2026-11-29  
+**Current recorded state:** Linux Mint desktop installed and operating; commissioning remains incomplete.
 
 ## Installation media
 
-- Target: Linux Mint 22.3 Cinnamon
-- ISO checksum: verified against the recorded SHA-256 value before media creation
-- Rufus: version 4.16; signature verification was recorded
-- USB: Lexar 64 GB
+The Linux Mint 22.3 Cinnamon ISO checksum and Rufus 4.16 signature were verified before installation. Early checksum commands returned “path not found” because the ISO was not yet downloaded and the assumed path/filename did not match the completed download. The correct downloaded image was later located and checksum-verified. Installer media was created on a Lexar 64 GB USB drive.
 
-The exact full checksum and USB identifier are intentionally not reproduced here.
+## Installation and storage
 
-## Installed system
+Linux Mint 22.3 Cinnamon was installed on the 1 TB NVMe with full-disk encryption (LUKS) and LVM. The system hostname is `darkstar-main-01`.
 
-- Hostname: `darkstar-main-01`
-- Operating system: Linux Mint 22.3 Cinnamon
-- Kernel recorded after installation: `6.14.0-37-generic`
-- Architecture: x86-64
-- Motherboard: MSI MAG B850 Tomahawk MAX WiFi (MS-7E62)
-- BIOS/UEFI: MSI version `2.A40`, dated 2025-06-19
-- Secure Boot: enabled
-- NVIDIA: owner reported the recommended driver installed
-
-## Disk layout
-
-Installation used full-disk encryption (LUKS) with LVM on the 1 TB NVMe device:
-
-| Partition or volume | Recorded size | Format / role |
+| Partition or volume | Recorded size | Format or role |
 |---|---:|---|
 | EFI system partition | 512 MB | FAT32, mounted at `/boot/efi` |
 | `/boot` | 1.7 GB | ext4 |
-| LUKS container | 929.3 GB | Holds the LVM volume group |
+| LUKS container | 929.3 GB | Contains LVM volume group |
 | LVM root | 927.4 GB | ext4, mounted at `/` |
-| LVM swap | 1.9 GB | Swap |
+| LVM swap | 1.9 GB | swap |
 
-The encrypted root configuration is recorded as installed. No recovery-key value or other secret belongs in this public repository.
+No encryption secret, recovery key, or module-signing key belongs in this public repository.
 
-## Applications recorded
+## BIOS, Secure Boot, MOK, and driver setup
 
-- ChatGPT Desktop package installed and pinned to the panel
-- OBS installed
-- Slack is required, but installation is not confirmed in the available record
+- MSI MAG B850 Tomahawk MAX WiFi (MS-7E62)
+- BIOS/UEFI 2.A40, dated 2025-06-19
+- Kernel recorded after installation: `6.14.0-37-generic`
+- Architecture: x86-64
+- Secure Boot: enabled
+- Canonical Master CA and a local module-signing key were enrolled for the NVIDIA driver path.
+- Recommended NVIDIA driver was installed.
 
-Application setup and Cinnamon customization remain in progress.
+The BIOS audit also recorded Fan Fail Warning, CPU Over Temperature Alert, System Power Fault Protection, SVM, IOMMU, and Pre-boot DMA Protection enabled; MSI Driver Utility Installer disabled. These settings were reported to persist after restart.
 
-## Issues and observations
+## Updates and package checks
 
-During first startup, the monitor showed the ViewSonic splash and then “no input.” Moving HDMI to the discrete RTX 3050 output restored visible BIOS and installer output. Memory was initially in slots 1 and 3 while the DRAM debug light remained on; it was reseated in the motherboard-recommended slots and BIOS access was later confirmed. The AIO/fan-hub wiring was adjusted during troubleshooting. CPU temperature was seen rising in BIOS, but readings and thermal test results were not captured.
+The recorded update pass cleared the pending update list. `dpkg --audit` produced no findings, `apt check` passed, and `apt list --upgradable` returned no pending packages at the time of the check. The installed kernel was confirmed as `6.14.0-37-generic`.
 
-See [hardware assembly and first POST](../build/build-day.md) for the detailed troubleshooting record.
+## Applications and utilities
 
-## Remaining deployment and acceptance work
+Confirmed installed or verified in the available record:
 
-- Confirm updates and installed application versions.
-- Recheck Secure Boot, NVIDIA driver operation, firewall policy, and recovery procedure.
-- Confirm AIO/pump/fan operation and capture thermal readings under defined conditions.
-- Complete peripheral integration, Cinnamon preferences, and multi-display validation.
-- Complete backups and a representative recovery test.
-- Configure and independently verify the planned key-based SSH paths: LT-01 to MAIN-01, MAIN-01 to Atlas v1, and LT-01 directly to Atlas v1.
-- Record temporary Wi-Fi/Ethernet commissioning behavior without treating it as the final DARKSTAR-NET design.
-- Defer streaming setup until the system is otherwise stable.
+- ChatGPT Desktop, installed from a `.deb` package and pinned to the panel
+- Slack, VS Code, Git, VLC, Discord, and OBS Studio
+- Flameshot and LibreOffice
+- AWS CLI 2.43.3; downloaded archive signature verification reported a good signature
+- Azure CLI 2.94.0
+- Tailscale 1.106.4; service enabled, authentication deferred
+- Virtual Machine Manager with QEMU/KVM
+- Claude Desktop 18.35363.2 and Claude Code 2.1.337
+- OpenRGB 1.1 AppImage
+- Timeshift
+- Nmap and Zenmap
 
-Do not mark the workstation hardened or fully accepted until the relevant checks have been performed and recorded.
+GitHub CLI was installed, but GitHub authentication remains pending. AWS, Azure, Tailscale, and Claude authentication/MCP permissions also remain pending.
+
+Setup issues: the first Slack download was an RPM and was not suitable for Mint; it was replaced with the `.deb` package and installed. VS Code was first downloaded as a tarball; the official `.deb` package path was then used and VS Code was confirmed installed. DBeaver search returned “no matching packages”; no completed DBeaver installation is confirmed. Docker was intentionally deferred for HOST-01. Final status for Nextcloud/FileZilla, Remmina, and several reviewed utilities is not established, so they are not counted as installed here.
+
+## KVM and recovery snapshot
+
+Virtual Machine Manager was present and `libvirtd` was active, but the QEMU/KVM connection initially failed because the account lacked `libvirt` and `kvm` group membership. The account was added to both groups and the system restarted. The connection then succeeded. VM creation and guest recovery are not tested.
+
+Timeshift's first setup selected `/boot` and produced no snapshot. The target was corrected to the encrypted root device using RSYNC; the first snapshot was then created and verified. Timeshift is not an independent backup, and restoration has not been tested.
+
+## Thermal observation
+
+A later BIOS reading showed CPU 42°C and motherboard 32°C, assessed as normal at that time. Earlier CPU temperature rise in BIOS prompted cooling checks. No sustained-load thermal test is recorded.
+
+See [hardware assembly and first POST](../build/build-day.md) and [desktop/display configuration](desktop.md) for the troubleshooting and customization history.
