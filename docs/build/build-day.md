@@ -1,9 +1,9 @@
 # Hardware Assembly and First-POST Record
 
 **System:** DARKSTAR-MAIN-01  
-**Project repository:** Project Cerberus build  
+**Project record:** Project Cerberus build  
 **Assembly period:** 2026-11-28 to 2026-11-29  
-**Status:** Initial assembly and operating-system installation completed; commissioning remains in progress.
+**Status:** Initial assembly and encrypted operating-system deployment completed; commissioning continues.
 
 ## Installed initial configuration
 
@@ -14,47 +14,46 @@
 | Cooler | MSI MAG CORELIQUID A15 360 |
 | Memory | 32 GB DDR5 (2 × 16 GB) |
 | System drive | 1 TB NVMe |
-| GPU | MSI RTX 3050 Ventus 2X 6G OC |
+| Initial GPU | MSI RTX 3050 Ventus 2X 6G OC |
 | Power supply | Corsair RM850e (2025), 850 W |
 | Case | MUSETEX |
 
-The RTX 3050 is the installed initial GPU. The MSI RTX 3060 Ventus 2X 12G OC V1 is a later staged upgrade, not part of the current baseline.
+The RTX 3050 is installed. The MSI RTX 3060 Ventus 2X 12G OC V1 is a staged future primary GPU.
 
-## Assembly and startup record
+## Pre-start and installation media
 
-| Step | Outcome | Notes |
+The Linux Mint SHA-256 value and Rufus signature were verified before use. Several initial checksum commands returned “path not found”; the ISO had not completed downloading and the assumed filename/path did not yet match the downloaded file. After locating the finished download, its checksum was verified. A Lexar 64 GB USB drive was used for the installer.
+
+## Startup sequence and troubleshooting record
+
+The full ordering of each small action was not preserved in the contemporaneous notes. The following symptoms, actions, and results are all recorded:
+
+| Symptom or check | Steps taken | Result and remaining limit |
 |---|---|---|
-| Initial hardware assembly | Completed | Initial configuration assembled with the RTX 3050 installed. |
-| First display output | Resolved | ViewSonic splash appeared, followed by “no input.” HDMI was moved from motherboard output to the discrete GPU; BIOS and installer output were subsequently confirmed through GPU HDMI. |
-| Memory placement | Corrected | DRAM debug light remained on with memory initially in slots 1 and 3. Memory was reseated in the motherboard-recommended slots. Later BIOS access was confirmed; no memory stress-test result is recorded. |
-| Fan/AIO wiring | Adjusted | Connections were reviewed during troubleshooting. Last recorded arrangement: AIO on the CPU header and the fan hub on a SYS_FAN header. Recheck physical wiring before treating it as verified. |
-| BIOS access | Confirmed | BIOS entry was reached. CPU temperature was observed rising in BIOS; values and conditions were not recorded, so thermal acceptance remains open. |
-| Linux installation | Completed | Linux Mint 22.3 Cinnamon installed with full-disk encryption and LVM. See [Linux Mint deployment](../configuration/linux-mint.md). |
+| Monitor showed the ViewSonic splash, then “no input” | HDMI was moved from the motherboard output to the discrete RTX 3050; further startup attempts followed | BIOS and Linux installer output were confirmed through GPU HDMI. The original cause was not established. |
+| DRAM debug light stayed on; RAM was initially in slots 1 and 3 | RAM was reseated in the recommended A2/B2 slots | BIOS entry was later confirmed. No memory stress-test result is recorded. |
+| Long power-button hold did not shut the system down | PSU power cycling was used during troubleshooting | Startup later reached BIOS and the installer. The unsuccessful hold's cause is unknown. |
+| AIO/fan/ARGB hub connections needed review | The AIO pump was moved from the fan hub to CPU_FAN1, then SYS_FAN1, and later to the CPU header; hub was moved to SYS_FAN. The radiator-fan connection was also reviewed. | Last recorded arrangement is AIO on CPU header and fan hub on SYS_FAN. Recheck the physical wiring. The effect of every intermediate connection was not independently logged. |
+| CPU temperature was seen rising in BIOS | Cooling connections and BIOS hardware readings were reviewed | A later BIOS reading showed CPU 42°C and motherboard 32°C, assessed normal at that time. Sustained-load thermal validation is still open. |
 
-## Issues, actions, and verification
+The GPU fans were observed spinning. A later BIOS inventory showed the Ryzen CPU at about 3.90 GHz, 32 GB memory at 4800 MT/s, and firmware dated 2025-06-19.
 
-### Display showed “no input”
+## BIOS and firmware
 
-The monitor initially showed the ViewSonic splash and then lost input. HDMI was moved from the motherboard to the discrete GPU. BIOS and installer output were later visible through the GPU HDMI connection. This verified the chosen output path at that time; it does not replace later checks of every GPU port or display.
+The recorded BIOS configuration audit enabled Fan Fail Warning, CPU Over Temperature Alert, System Power Fault Protection, SVM, IOMMU, and Pre-boot DMA Protection. MSI Driver Utility Installer was disabled. The settings were reported to persist after restart.
 
-### DRAM debug light remained on
+Secure Boot was initially greyed out during the review and was later enabled. The installed system record confirms Secure Boot enabled. Canonical Master CA and a local module-signing key were enrolled for the NVIDIA driver path. No key material is recorded here.
 
-The memory was initially installed in slots 1 and 3. After the DRAM debug light remained on, it was reseated in the motherboard-recommended slots. BIOS access was later confirmed. The exact memory-test coverage and cause of the initial indicator are not established by the available record.
+## Operating-system deployment
 
-### Cooling connections were revised
+Linux Mint 22.3 Cinnamon was installed with LUKS full-disk encryption and LVM. The hostname, encrypted storage layout, kernel, and Secure Boot state are recorded in [Linux Mint deployment](../configuration/linux-mint.md).
 
-The AIO pump and fan-hub wiring were changed during troubleshooting. The last recorded arrangement places the AIO lead on the CPU header and the hub on a SYS_FAN header. CPU temperature was seen rising in BIOS, but no numeric readings or completed stress/thermal test were recorded. Do not mark cooling validation complete until measured.
+## Acceptance still required
 
-### Power-button hold did not shut down the system
+- Recheck AIO, radiator fans, case fans, and hub connections physically.
+- Record idle and sustained-load temperatures with duration and workload.
+- Run and record a memory validation and storage-health check.
+- Confirm repeated cold boot and GPU/driver behavior.
+- Complete backup/restore and broader system validation.
 
-A long power-button hold was attempted during early troubleshooting and did not shut the system down. Power cycling was also used. Later BIOS and installer access confirmed that startup could proceed. The available record does not establish the cause of the unsuccessful shutdown attempt.
-
-## Follow-up checks
-
-- Reconfirm pump and fan operation in firmware and Linux.
-- Record idle and sustained-load temperatures with test conditions.
-- Run an appropriate memory validation and document its result.
-- Confirm cold boot, GPU driver behavior, and each display output as peripherals are added.
-- Preserve sanitized photographs only after checking them for serial numbers and other identifying details.
-
-See the [commissioning journal](commissioning-journal.md) for the installation baseline and remaining system-level work.
+See the [MAIN-01 commissioning journal](commissioning-journal.md) for the application, desktop, KVM, snapshot, and remaining access/hardening history.
