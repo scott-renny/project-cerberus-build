@@ -36,9 +36,13 @@ The MSI RTX 3060 Ventus 2X 12G OC V1 remains a staged future primary GPU.
 - First Timeshift RSYNC snapshot created on the encrypted root after correcting an initial `/boot` selection
 - OpenRGB red profile/autostart verified; fan lighting support remains limited
 
+### December 5–6 commissioning follow-up
+
+The [commissioning record](../build/commissioning-journal.md#entry-002--security-configuration-and-validation) adds scoped SSH tests, LUKS slot verification, cloud tooling, and the first NVMe SMART reading.
+
 ### Acceptance state
 
-The workstation reaches the Linux Mint desktop and has several core applications installed. It is not yet documented as fully hardened or accepted. Sustained-load thermal and memory testing, backup restoration and independent backup, full authentication, VM creation, peripheral integration, SSH, firewall/security review, and final acceptance remain open.
+The workstation reaches the Linux Mint desktop and has several core applications installed. It is not yet documented as fully hardened or accepted. Sustained-load thermal and memory testing, backup restoration and independent backup, full authentication, VM creation, peripheral integration, broader firewall/security review, recovery media and Secure Boot dbx validation, and final acceptance remain open.
 
 ## Superseded planning
 

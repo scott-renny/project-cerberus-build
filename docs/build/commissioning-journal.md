@@ -109,7 +109,9 @@ OpenRGB 1.1 was run from its AppImage. Its udev rules were generated at `/etc/ud
 
 The case fans were not supported as controllable devices. Several device/effect attempts made no visible change; setting a color also caused the fan lights to go out while the fan motors continued spinning. The final recorded state is a persistent red profile with autostart verified. Fan-light control remains limited; the loss of illumination did not indicate that the fans themselves stopped.
 
-### 10. Current state and work still open
+### 10. State at the December 5 cutoff
+
+The [December 5–6 follow-up](#entry-002--security-configuration-and-validation) records later changes to this baseline.
 
 The system has a working, encrypted Linux Mint desktop; BIOS protections and Secure Boot/MOK setup were recorded; two-monitor use, the LightDM order correction, KVM connection, a first Timeshift snapshot, and the red RGB profile were verified.
 
@@ -135,3 +137,58 @@ The host firewall is enabled, but its rules and the connections they allow or bl
 - [Linux Mint deployment](../configuration/linux-mint.md)
 - [Desktop, display, login, and RGB configuration](../configuration/desktop.md)
 - [Portfolio journal entry](https://scott-renny.github.io/journal/building-darkstar-main-01.html)
+
+## Entry 002 — Security, configuration, and validation
+
+**Event period covered:** 2026-12-05 to 2026-12-06  
+**Status:** Operational workstation. Final commissioning and acceptance remain open.
+
+This entry records changes and checks since [Entry 001](#entry-001--build-deployment-and-commissioning-record). **Verified** refers to command or test output in the session record. **Reported** refers to operator confirmation or the session's description of a screenshot. **Deferred** means work was explicitly left for later. Where a cause or broader result could only be inferred, the record leaves it unconfirmed.
+
+### Desktop and software
+
+The existing [desktop record](../configuration/desktop.md) covers the Cinnamon theme and panels, the reboot-tested LightDM display-order fix, and the persistent OpenRGB red profile. The follow-up clarified that the case fans did not appear as independent devices. The MSI controller’s ARGB zone could light the fans, AIO, and RAM together with the red preset. The operator confirmed the revised red profile after restart. Resume was configured and remains untested. See the [Linux Mint deployment record](../configuration/linux-mint.md) for the original application inventory, packaging fixes, KVM group-membership fix, and first Timeshift snapshot.
+
+- **Reported:** DBeaver Community 26.3.0 was installed through the vendor DEB after Software Manager did not find it. Remmina and Nextcloud Desktop with Nemo integration were installed. Database connections, Remmina sessions, and Nextcloud sync remain untested. Nemo over SSH/SFTP was selected instead of FileZilla.
+- **Recorded:** draw.io Desktop 32.8.0, Bruno 4.4.0, Flatseal 2.4.1, and Wireshark were installed. The operator reported configuring non-root Wireshark permissions. Capture and authenticated API workflows remain untested. GIMP, Kdenlive, Chrome, Mission Center, and Psensor were reported installed or opened. Fan and pump readings were unavailable in Psensor.
+- **Verified:** The Claude Code installer placed the binary outside the shell PATH. After the PATH change, the version check returned 2.1.337. Claude authentication and MCP permissions remain open.
+- **Verified:** GitHub SSH and CLI authentication worked with a dedicated vault identity, and a repository was cloned by SSH in VS Code. VS Code sign-in and a Copilot Chat response also worked after Copilot Free activation. A write from this workstation was not exercised.
+- **Recorded:** AWS CLI version output identified kernel 7.0.0-44-generic during the follow-up. The earlier deployment record's 6.14.0-37-generic remains the installation baseline.
+- **Recorded:** Native Steam was installed and launched. The operator confirmed mobile Steam Guard. The screenshot review identified Proton Experimental as the selected compatibility tool and Steam Cloud, background recording, and autostart as off. Final game-details and playtime visibility settings are unconfirmed. Game compatibility, performance, and streaming remain to be tested.
+- **Verified:** Google Cloud CLI 594.0.1 was added through a dedicated APT signing keyring. The cloud tooling record also lists AWS CLI 2.43.3 and Azure CLI 2.94.0. AWS and Azure tooling and the existing Google Cloud Code integration were recorded in VS Code. Cloud sign-ins and provider operations were deferred.
+- **Verified:** APT showed no upgradable packages at the final check. The Claude Desktop repository still emitted an i386 index notice. Suggested cleanup involving old NVIDIA firmware was left for review.
+
+### Restricted remote administration
+
+Tailscale was authenticated. The broad default policy was replaced with an interim grant allowing only the designated laptop to reach the workstation on TCP/22, alongside deliberately broader compatibility for traffic to the legacy server. The original policy backup was operator-confirmed. Tailscale SSH was disabled in the policy. NetBird is planned and remains undeployed for this access path.
+
+OpenSSH Server 9.6p1-3ubuntu13.20 was staged with its service and socket masked during installation. Syntax and effective configuration checks passed. The service was enabled with a Tailscale dependency and the socket stayed masked. The listener was observed on the Tailscale IPv4 interface only. The configuration required a dedicated, source-restricted Ed25519 identity and public-key authentication. Root login, password and keyboard-interactive authentication, and forwarding were disabled. Strict permissions, an authentication attempt limit, a short login grace period, and verbose logging were configured.
+
+UFW was enabled with an inbound default of deny and no custom SSH opening. The recorded firewall chain order put Tailscale ahead of UFW. The tailnet grant, listener binding, and OpenSSH authentication controls were therefore each relevant to the access decision. Full firewall and legacy policy review remain open.
+
+The Linux desktop initially selected GNOME Keyring as the default SSH agent. Bitwarden's Flatpak socket was tested and selected per host, keeping the desktop session default in place. The first workstation-to-server attempt failed because OpenSSH had no usable identity. Selecting the Bitwarden agent socket and the separate legacy-server identity restored access. On the Windows laptop, the running native OpenSSH agent conflicted with Bitwarden's agent. The legacy key path was checked first. Only the native agent service was then stopped and disabled, preserving the Windows SSH client and existing keys. After Bitwarden restarted and the vault was unlocked, the intended identity was visible. Per-host identity selection and fingerprint comparison were used. The first workstation connection aborted after host trust. Its cause remains unconfirmed, and a verbose retry succeeded with the controls in place.
+
+| Check | Recorded outcome |
+|---|---|
+| Designated laptop → workstation with intended identity | **Verified:** public-key login succeeded. |
+| Same laptop with agent disabled | **Verified:** server returned `Permission denied (publickey)`. |
+| Legacy server → workstation over Tailscale | **Verified:** connection timed out on this test. |
+| Physical LAN → workstation | **Verified:** ping responded and TCP/22 failed. |
+| Laptop → legacy server and workstation → legacy server | **Verified:** both legacy SSH paths worked after the policy change. |
+| Laptop → workstation after workstation reboot and vault unlock | **Reported:** screenshot review recorded a successful reconnect. |
+
+These outcomes apply to the tested routes and conditions. The interim compatibility grant for the legacy server remains broader than the workstation rule. AppArmor profile counts were recorded, with a mix of modes; full workload confinement was not established. Automatic APT and Flatpak updates were reported configured. Their first scheduled run was not verified.
+
+### Encryption and recovery
+
+- **Verified:** Secure Boot was enabled. The LUKS container backs root and swap through LVM. The EFI and separate boot partitions are outside that container.
+- **Verified:** The original LUKS passphrase was retained in slot 0 and a second one added in slot 1. A separate cryptsetup test-passphrase check succeeded for each slot. Bitwarden storage was **reported** by the operator. Booting with the alternate passphrase and performing a restore remain untested.
+- **Reported:** The Linux Mint installer USB was detected and mounted. The live USB boot test under Secure Boot was deferred.
+- **Verified:** The firmware scan offered Secure Boot dbx 20241101 → 20260707, which requires a restart. The scan offered no BIOS or SSD firmware updates via LVFS. Signed shim and GRUB packages and fwupd were present. The dbx update was deferred before application. Recovery media compatibility after the update remains untested.
+- **Deferred:** Independent encrypted recovery backup, offline recovery credential copy, LUKS header backup, final Timeshift snapshot, and representative restore testing.
+
+### NVMe SMART and remaining acceptance
+
+GNOME Disks was reported to show no SMART view for the drive, so `nvme-cli` (package version `2.8-1ubuntu0.1`) was installed and used. The Samsung 9100 PRO 1 TB returned 31 °C, 100% available spare (10% threshold), 0% percentage used, zero critical warnings, zero media/data-integrity errors, and zero error-log entries. The controller logged four unsafe shutdowns. The record does not establish their cause. This was a point-in-time health read. System stability under sustained load and a drive self-test were not established.
+
+Remaining work includes memory and thermal stability, NVIDIA driver and firmware package review, recovery media boot before the dbx change and validation afterward, independent backup and restore, final application and peripheral checks, a VM workload test, and the remaining acceptance review.

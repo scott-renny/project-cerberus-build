@@ -1,5 +1,7 @@
 # Linux Mint System Hardening
 
+The [December 5–6 commissioning follow-up](../build/commissioning-journal.md#entry-002--security-configuration-and-validation) records the current LUKS, SSH, Tailscale, and host-firewall evidence. The checklist below covers the broader hardening and recovery scope.
+
 ## Trust baseline
 
 - [ ] Install Linux Mint from verified official media.

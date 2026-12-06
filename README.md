@@ -10,25 +10,25 @@
 
 </div>
 
-This repository documents DARKSTAR-MAIN-01, the Linux engineering workstation and administration/control system for the DARKSTAR environment. It continues the earlier Project Cerberus build record. The system is assembled, Linux Mint is installed with full-disk encryption, and the desktop is operating. Validation, authentication, peripherals, hardening, and acceptance remain in progress.
+This repository documents DARKSTAR-MAIN-01, the Linux engineering workstation and administration/control system for the DARKSTAR environment. It continues the earlier Project Cerberus build record. The system is assembled, Linux Mint is installed with full-disk encryption, and the desktop is operating. The workstation is operational. Final commissioning and acceptance remain in progress.
 
 ## Current baseline
 
-**Last user-confirmed commissioning work:** 2026-12-05.
+**Last user-confirmed commissioning work:** 2026-12-06.
 
 | Area | Recorded state |
 |---|---|
 | CPU | AMD Ryzen 5 9600X |
 | Motherboard | MSI MAG B850 Tomahawk MAX WiFi |
 | Memory | 32 GB DDR5 (2 × 16 GB) |
-| System storage | 1 TB NVMe |
+| System storage | Samsung 9100 PRO 1 TB NVMe |
 | Initial GPU | MSI RTX 3050 Ventus 2X 6G OC |
 | Future GPU | MSI RTX 3060 Ventus 2X 12G OC V1 staged as a future primary GPU |
 | Operating system | Linux Mint 22.3 Cinnamon |
 | Disk security | Full-disk LUKS encryption with LVM |
 | Secure Boot | Enabled; Canonical Master CA and local NVIDIA module-signing key enrolled |
 | Firmware | MSI BIOS/UEFI 2.A40, dated 2025-06-19 |
-| Kernel | 6.14.0-37-generic |
+| Kernel | 7.0.0-44-generic in the follow-up; 6.14.0-37-generic at installation |
 | Displays | Two 1920×1080 displays at 60 Hz; login-screen order fix was reboot-tested |
 
 The user-confirmed baseline includes BIOS protections, the recommended NVIDIA driver, cleared software updates, a verified QEMU/KVM connection, a first Timeshift snapshot, and desktop customization. The snapshot is not an independent backup, VM creation has not been tested, and sustained-load thermal validation remains open.
@@ -37,17 +37,18 @@ The user-confirmed baseline includes BIOS protections, the recommended NVIDIA dr
 
 ChatGPT Desktop, Slack, VS Code, Git, VLC, Discord, OBS Studio, Flameshot, LibreOffice, GitHub CLI, AWS CLI, Azure CLI, Tailscale, Virtual Machine Manager/QEMU/KVM, Claude Desktop, Claude Code, OpenRGB, Timeshift, Nmap, and Zenmap are recorded as installed or verified. See the detailed deployment record for versions and limits.
 
-GitHub, AWS, Azure, Tailscale, and Claude authentication/MCP permissions remain pending. Docker is deferred for HOST-01. DBeaver's package search returned no matching packages and a successful installation is not confirmed. Final status for Nextcloud/FileZilla and Remmina is unresolved.
+Google Cloud CLI, native Steam, OpenSSH Server, and nvme-cli were added during the December 5–6 session. Tailscale was authenticated, and scoped SSH access and denial checks were recorded. GitHub SSH and CLI sign-in and a repository clone were verified. Claude permissions and cloud sign-ins or functional checks remain open. DBeaver, Remmina, and Nextcloud Desktop with Nemo integration were recorded installed, with service connectivity untested. Docker remains deferred for HOST-01.
 
 ## Scope and next work
 
 MAIN-01 is intended for daily computing, development, administration of DARKSTAR systems, dashboards, temporary labs, and later streaming. Its current role is an operator workstation; long-running household services and specialized isolated workloads belong on their designated systems.
 
-Next commissioning work is to complete peripheral integration, authenticate required applications, test thermal and memory stability, verify backup restoration and an independent backup, finish firewall/security review, configure and test the three planned SSH paths, and record acceptance evidence. Streaming and Windows 10 file audit/migration are later work.
+Both LUKS passphrases passed slot-specific tests, and the NVMe SMART reading showed no critical warnings or media errors. Next work includes testing recovery media around the deferred Secure Boot dbx update, verifying an independent backup and restore, checking stability and peripherals, and finishing the firewall, application, and acceptance reviews. Streaming and Windows 10 file audit/migration are later work.
 
 ## Project records
 
 - [Commissioning journal](docs/build/commissioning-journal.md)
+- [December 5–6 security, configuration, and validation](docs/build/commissioning-journal.md#entry-002--security-configuration-and-validation)
 - [Public portfolio journal entry](https://scott-renny.github.io/journal/building-darkstar-main-01.html)
 - [Hardware assembly and first POST](docs/build/build-day.md)
 - [Linux Mint deployment](docs/configuration/linux-mint.md)

@@ -40,6 +40,8 @@ The recorded update pass cleared the pending update list. `dpkg --audit` produce
 
 ## Applications and utilities
 
+This inventory describes the initial deployment. See the [December 5–6 commissioning follow-up](../build/commissioning-journal.md#entry-002--security-configuration-and-validation) for later cloud and Steam additions, Tailscale authentication, and scoped remote access.
+
 Confirmed installed or verified in the available record:
 
 - ChatGPT Desktop, installed from a `.deb` package and pinned to the panel
@@ -54,9 +56,9 @@ Confirmed installed or verified in the available record:
 - Timeshift
 - Nmap and Zenmap
 
-GitHub CLI was installed, but GitHub authentication remains pending. AWS, Azure, Tailscale, and Claude authentication/MCP permissions also remain pending.
+GitHub CLI was installed. At initial deployment, GitHub, AWS, Azure, Tailscale, and Claude authentication/MCP permissions were pending.
 
-Setup issues: the first Slack download was an RPM and was not suitable for Mint; it was replaced with the `.deb` package and installed. VS Code was first downloaded as a tarball; the official `.deb` package path was then used and VS Code was confirmed installed. DBeaver search returned “no matching packages”; no completed DBeaver installation is confirmed. Docker was intentionally deferred for HOST-01. Final status for Nextcloud/FileZilla, Remmina, and several reviewed utilities is not established, so they are not counted as installed here.
+Setup issues: the first Slack download was an RPM and was not suitable for Mint; it was replaced with the `.deb` package and installed. VS Code was first downloaded as a tarball; the official `.deb` package path was then used and VS Code was confirmed installed. DBeaver search returned “no matching packages”; no DBeaver installation was confirmed in that initial pass. Docker was intentionally deferred for HOST-01. Final status for Nextcloud/FileZilla, Remmina, and several reviewed utilities was unresolved at that cutoff.
 
 ## KVM and recovery snapshot
 

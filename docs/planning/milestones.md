@@ -2,7 +2,7 @@
 
 **System:** DARKSTAR-MAIN-01  
 **Status:** Installed desktop; commissioning and acceptance in progress.  
-**Evidence baseline:** User-confirmed work through 2026-12-05.
+**Evidence baseline:** User-confirmed work through 2026-12-06. See the [December 5–6 commissioning follow-up](../build/commissioning-journal.md#entry-002--security-configuration-and-validation).
 
 ## 1. Hardware, firmware, and first POST
 
@@ -11,7 +11,8 @@
 - [x] Correct initial RAM placement to the recommended A2/B2 slots and reach BIOS.
 - [x] Record BIOS 2.A40 and the BIOS-protection settings.
 - [x] Enable Secure Boot and enroll the needed CA/module-signing keys for the NVIDIA driver path.
-- [ ] Complete memory stress testing and storage-health checks.
+- [x] Capture a point-in-time NVMe SMART health reading.
+- [ ] Complete memory and sustained-load stability testing.
 - [ ] Record sustained-load thermal results and confirm final cooler/fan wiring.
 
 ## 2. Linux Mint deployment
@@ -21,7 +22,8 @@
 - [x] Record the hostname, kernel, encrypted layout, firmware, and Secure Boot state.
 - [x] Install the recommended NVIDIA driver and reach the desktop.
 - [x] Clear the recorded package updates; `dpkg --audit`, `apt check`, and `apt list --upgradable` checks passed.
-- [ ] Verify a recovery procedure without publishing secret material.
+- [x] Validate each LUKS passphrase in its assigned slot.
+- [ ] Test alternate-passphrase boot and the recovery procedure.
 
 ## 3. Applications and development environment
 
@@ -29,15 +31,19 @@
 - [x] Install or verify recorded cloud/engineering tools, including GitHub CLI, AWS CLI 2.43.3, Azure CLI 2.94.0, and Claude Desktop/Code.
 - [x] Install Virtual Machine Manager and verify QEMU/KVM connection after correcting group membership.
 - [x] Install Tailscale 1.106.4 and enable its service.
-- [ ] Complete GitHub, AWS, Azure, Tailscale, and Claude authentication/MCP permissions.
+- [x] Authenticate Tailscale and apply the interim access policy.
+- [x] Record AWS, Azure, and Google Cloud CLI installations.
+- [ ] Complete Claude authentication/MCP permissions and cloud sign-in/functional checks.
 - [ ] Create and validate a VM; VM creation is not yet tested.
-- [ ] Confirm any unresolved utilities (DBeaver, Nextcloud/FileZilla, Remmina) before treating them as installed.
+- [x] Verify GitHub SSH and CLI authentication and clone a repository from the workstation.
+- [ ] Validate DBeaver, Nextcloud, Remmina, and Wireshark in their intended workflows.
 - [x] Defer Docker on MAIN-01; it is planned for HOST-01.
 
 ## 4. Recovery and system protection
 
 - [x] Correct Timeshift's initial `/boot` target selection to RSYNC on the encrypted root and create a first snapshot.
-- [ ] Perform a Timeshift restore test.
+- [ ] Create the final Timeshift snapshot and perform a restore test.
+- [ ] Boot recovery media and validate compatibility around the deferred Secure Boot dbx update.
 - [ ] Configure and test an independent backup target.
 - [ ] Review firewall policy and complete security hardening.
 - [ ] Complete thermal, memory, and broader system acceptance tests.
@@ -48,14 +54,14 @@
 - [x] Apply DARKSTAR wallpaper/theme, matching icons and pointer, independent panels, clock/date, and screenshot shortcut.
 - [x] Select different login and lock-screen images.
 - [x] Fix reversed LightDM display order with a persistent initialization script and verify after restart/reboot.
-- [x] Configure and verify a persistent red OpenRGB profile with autostart; case-fan light control remains unsupported.
+- [x] Configure and verify a persistent red OpenRGB profile with autostart; the controller zone can drive the shared red effect, and resume remains untested.
 - [ ] Complete remaining Cinnamon workflow preferences and full peripheral integration.
 
 ## 6. Connectivity and broader deployment
 
-- [ ] Configure and verify key-based LT-01 → MAIN-01 SSH.
-- [ ] Configure and verify key-based MAIN-01 → Atlas v1 SSH.
-- [ ] Preserve and verify direct LT-01 → Atlas v1 SSH.
+- [x] Verify key-based access from the designated laptop to the workstation and record the scoped denial tests.
+- [x] Verify direct key-based access to the legacy server from the workstation and laptop.
+- [ ] Revisit the legacy compatibility grant and evaluate the planned NetBird migration.
 - [ ] Apply the temporary MAIN-01 Wi-Fi / LT-01 Ethernet arrangement and test connectivity.
 - [ ] Complete the Windows 10 data audit and migration after MAIN-01 commissioning.
 - [ ] Configure streaming after core stability and security acceptance.

@@ -22,14 +22,14 @@ The script was validated by the observed restart result; this document does not 
 
 OpenRGB 1.1 was run from its AppImage. Its udev rules were generated at `/etc/udev/rules.d/60-openrgb.rules`; udev rules were reloaded and triggered without errors. The application detected two Corsair DDR5 modules and an MSI Mystic Light controller.
 
-The case fans were reported as unsupported. Several device/effect attempts produced no visible change. Setting a color caused the fan lights to go out while the fan motors continued spinning. A persistent red profile with autostart was subsequently configured and verified. The fans' lighting remains a hardware/software support limitation; fan motor operation continued.
+The case fans were reported as unsupported. Several device/effect attempts produced no visible change. Setting a color caused the fan lights to go out while the fan motors continued spinning. A persistent red profile with autostart was subsequently configured and verified. Fan motor operation continued. The [December 5–6 follow-up](../build/commissioning-journal.md#entry-002--security-configuration-and-validation) clarified that the shared MSI controller zone can drive the red effect while the individual case fans do not appear as separate devices.
 
 ## Remaining desktop work
 
 - Finish the selected Cinnamon application menu/favourites and any remaining workflow settings.
 - Recheck the display arrangement after all intended peripherals and displays are integrated.
 - Confirm the selected login/lock screen behavior at normal boot and after updates.
-- Reassess RGB control only if the unsupported fan devices gain a working control path.
+- Verify OpenRGB behavior after resume and recheck device support if independent fan control is needed.
 - Keep streaming/audio/peripheral configuration for the later setup phase.
 
 See [the commissioning journal](../build/commissioning-journal.md) for the full troubleshooting chronology and other setup issues.
